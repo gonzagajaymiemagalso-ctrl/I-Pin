@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome back | i-Pin</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="../assets/images/i-pinlogo.png" type="image/png">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-main">
+        <div class="auth-box">
+
+            <a class="brand" href="../index.html">
+                <img src="../assets/images/i-pinlogo.png" alt="i-Pin logo">
+            </a>
+
+            <p class="auth-eyebrow">YOUR IDEAS, YOUR SPACE</p>
+
+            <h1>Welcome back</h1>
+
+            <p class="auth-intro">
+                Log in to continue to your space.
+            </p>
+
+            <form class="form-card auth-form" id="loginForm">
+
+                <label for="loginEmail">
+                    Email address
+                    <input
+                        id="loginEmail"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </label>
+
+                <label for="loginPassword">
+                    Password
+
+                    <div class="password-field">
+                        <input
+                            id="loginPassword"
+                            name="password"
+                            type="password"
+                            placeholder="Your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="loginPassword"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                </label>
+
+                <button class="primary full auth-submit" type="submit">
+                    Log in
+                </button>
+
+                <p class="auth-message" id="loginMessage" aria-live="polite"></p>
+
+                <p class="modal-hint">
+                    Demo login: accounts are saved in this browser only (no database).
+                </p>
+
+            </form>
+
+            <div class="auth-switch">
+                New to i-Pin?
+                <a href="signup.html">Sign up</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="PinShows | i-Pin" name="description"/>
+<title>
+   PinShows | i-Pin
+  </title>
+<script>
+  // Protect this page: only allow users with an active i-Pin login session.
+  let ipinUser = null;
+  try { ipinUser = JSON.parse(sessionStorage.getItem("ipinCurrentUser") || "null"); } catch (e) {}
+  if (!ipinUser) {
+    window.location.replace("login.html");
+  }
+</script>
+<script src="../assets/js/theme.js"></script><link href="../assets/css/style.css" rel="stylesheet"/>
+<link href="../assets/images/i-pinlogo.png" rel="icon" type="image/png"/>
+</head>
+<body>
+<header class="topbar">
+<div class="brand-group">
+<a class="brand" href="home.html">
+<img alt="i-Pin logo" src="../assets/images/i-pinlogo.png"/>
+</a>
+</div>
+<form action="home.html" class="search" method="get">
+<span aria-hidden="true">
+     ⌕
+    </span>
+<input aria-label="Search" name="q" placeholder="Search ideas, photos, videos..." type="search"/>
+</form>
+<button aria-label="Notifications" class="notification-bell" type="button">🔔 <span class="notification-count"></span></button></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-heading">
+     MENU
+    </p>
+<a class="side-link" href="home.html">
+<span>
+      Explore
+     </span>
+</a>
+<a class="side-link" href="pinphotos.html">
+<span>
+      PinPhotos
+     </span>
+</a>
+<a class="side-link active" href="pinshows.html">
+<span>
+      PinShows
+     </span>
+</a>
+<a class="side-link" href="boards.html">
+<span>
+      My Boards
+     </span>
+</a>
+<div class="side-divider">
+</div>
+<p class="side-heading">
+     YOUR SPACE
+    </p>
+<a class="side-link" href="profile.html">
+<span>
+      My Profile
+     </span>
+</a>
+<a class="side-link" href="settings.html">
+<span>
+      Settings
+     </span>
+</a>
+<a class="side-create" data-open-create="" href="#create-pin">
+     ＋ Create a Pin
+    </a>
+<div class="side-note">
+<strong>
+      Your ideas, your space.
+     </strong>
+<p>
+      Save inspiration and make it yours.
+     </p>
+</div>
+</aside>
+<main class="content">
+<div class="page-wrap">
+<section class="page-head">
+<div>
+<p class="eyebrow">
+        VIDEOS AND SHOWS
+       </p>
+<h1 class="page-title">
+        PinShows
+       </h1>
+</div>
+</section>
+<div class="pin-gallery" data-pin-filter="video" hidden="True" id="pinGallery"></div><section class="empty-state" id="emptyState">
+<div class="empty-icon">
+       ▷
+      </div>
+<h2>
+       No shows yet
+      </h2>
+<p>
+       Your saved videos and shows will appear here.
+      </p>
+</section>
+</div>
+</main>
+</div>
+<script src="../assets/js/auth.js"></script><script src="../assets/js/pins.js"></script></body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create your account | i-Pin</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="../assets/images/i-pinlogo.png" type="image/png">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-main">
+        <div class="auth-box">
+
+            <a class="brand" href="../index.html">
+                <img src="../assets/images/i-pinlogo.png" alt="i-Pin logo">
+            </a>
+
+            <p class="auth-eyebrow">START COLLECTING IDEAS</p>
+
+            <h1>Create your account</h1>
+
+            <p class="auth-intro">
+                Join i-Pin and start collecting ideas.
+            </p>
+
+            <form class="form-card auth-form" id="signupForm">
+
+                <label for="signupName">
+                    Your name
+                    <input
+                        id="signupName"
+                        name="name"
+                        type="text"
+                        placeholder="Your name"
+                        autocomplete="name"
+                        required
+                    >
+                </label>
+
+                <label for="signupEmail">
+                    Email address
+                    <input
+                        id="signupEmail"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </label>
+
+                <label for="signupPassword">
+                    Password
+
+                    <div class="password-field">
+                        <input
+                            id="signupPassword"
+                            name="password"
+                            type="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="signupPassword"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                </label>
+
+                <label for="confirmPassword">
+                    Confirm password
+
+                    <div class="password-field">
+                        <input
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            type="password"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="confirmPassword"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                </label>
+
+                <button class="primary full auth-submit" type="submit">
+                    Create account
+                </button>
+
+                <p class="auth-message" id="signupMessage" aria-live="polite"></p>
+
+                <p class="modal-hint">
+                    Demo signup: your account is saved in this browser only (no database).
+                </p>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

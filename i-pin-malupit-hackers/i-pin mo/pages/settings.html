@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings | i-Pin</title>
+<script>
+  // Protect this page: only allow users with an active i-Pin login session.
+  let ipinUser = null;
+  try { ipinUser = JSON.parse(sessionStorage.getItem("ipinCurrentUser") || "null"); } catch (e) {}
+  if (!ipinUser) {
+    window.location.replace("login.html");
+  }
+</script>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<link href="../assets/images/i-pinlogo.png" rel="icon" type="image/png"/>
+</head>
+<body>
+<header class="topbar">
+<div class="brand-group"><a class="brand" href="home.html"><img alt="i-Pin logo" src="../assets/images/i-pinlogo.png"/></a></div>
+<form action="home.html" class="search" method="get"><span aria-hidden="true">⌕</span><input aria-label="Search" name="q" placeholder="Search ideas, photos, videos..." type="search"/></form>
+<button aria-label="Notifications" class="notification-bell" type="button">🔔 <span class="notification-count"></span></button></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-heading">MENU</p>
+<a class="side-link" href="home.html"><span>Explore</span></a>
+<a class="side-link" href="pinphotos.html"><span>PinPhotos</span></a>
+<a class="side-link" href="pinshows.html"><span>PinShows</span></a>
+<a class="side-link" href="boards.html"><span>My Boards</span></a>
+<div class="side-divider"></div>
+<p class="side-heading">YOUR SPACE</p>
+<a class="side-link" href="profile.html"><span>My Profile</span></a>
+<a aria-current="page" class="side-link active" href="settings.html"><span>Settings</span></a>
+<a class="side-create" data-open-create="" href="#create-pin">＋ Create a Pin</a>
+</aside>
+<main class="content"><div class="page-wrap settings-wrap">
+<section class="page-head"><div><p class="eyebrow">YOUR ACCOUNT</p><h1 class="page-title">Settings</h1></div></section>
+
+<!-- Appearance -->
+<section class="st-card" aria-labelledby="stAppearance">
+  <div class="st-card-head"><h2 id="stAppearance">Appearance</h2></div>
+  <div class="st-row">
+    <div class="st-text">
+      <span class="theme-switch-label">Dark mode</span>
+      <span class="st-desc">Switch between the dark and light i-Pin look.</span>
+    </div>
+    <label class="theme-switch" aria-label="Toggle dark mode">
+      <input type="checkbox" id="themeSwitch" role="switch" aria-label="Dark mode">
+      <span class="theme-switch-slider"></span>
+    </label>
+  </div>
+  <p class="theme-status st-status" id="themeStatus" aria-live="polite"></p>
+</section>
+
+<!-- Contact us -->
+<section class="st-card" aria-labelledby="stContact">
+  <div class="st-card-head">
+    <h2 id="stContact">Contact us</h2>
+    <p>Questions, bugs, or ideas? Send us a message and we'll reply by email.</p>
+  </div>
+  <form class="st-form" id="contactForm">
+    <div class="st-two">
+      <label>Your name<input type="text" id="cName" required autocomplete="name"></label>
+      <label>Your email<input type="email" id="cEmail" required autocomplete="email"></label>
+    </div>
+    <label>Topic
+      <select id="cTopic">
+        <option>General question</option>
+        <option>Report a bug</option>
+        <option>Account help</option>
+        <option>Suggestion</option>
+      </select>
+    </label>
+    <label>Message<textarea id="cMessage" required placeholder="Tell us what's on your mind..."></textarea></label>
+    <div class="st-actions">
+      <button type="submit" class="primary">Open in Gmail</button>
+      <button type="button" class="st-link" id="mailtoButton">Use my email app instead</button>
+    </div>
+    <p class="st-note">This opens a ready-to-send draft addressed to the i-Pin team.</p>
+  </form>
+</section>
+
+<!-- Account -->
+<section class="st-card" aria-labelledby="stAccount">
+  <div class="st-card-head"><h2 id="stAccount">Account</h2></div>
+  <div class="st-row">
+    <div class="st-who">
+      <div class="st-avatar" id="settingsAvatar" aria-hidden="true">?</div>
+      <div class="st-text">
+        <span class="st-name" id="settingsName">Guest</span>
+        <span class="st-desc" id="settingsEmail">You are browsing as a guest.</span>
+      </div>
+    </div>
+    <button class="secondary-btn st-danger" id="logoutButton" type="button">Log out</button>
+  </div>
+  <p aria-live="polite" class="auth-message st-status" id="settingsMessage"></p>
+</section>
+
+</div></main>
+</div>
+<script src="../assets/js/theme.js"></script><script src="../assets/js/auth.js"></script>
+<script>
+    // Palitan ito ng official Gmail ng i-Pin team
+    const CONTACT_EMAIL = "ipinmoto.team@gmail.com";
+
+    // Show the active account + prefill the contact form.
+    try {
+      const user = JSON.parse(sessionStorage.getItem("ipinCurrentUser") || "null");
+      if (user) {
+        const name = user.name || "";
+        const email = user.email || "";
+        document.getElementById("settingsName").textContent = name || email || "Logged in";
+        document.getElementById("settingsEmail").textContent = name && email ? email : "";
+        document.getElementById("settingsAvatar").textContent = (name || email || "?").charAt(0).toUpperCase();
+        document.getElementById("cName").value = name;
+        document.getElementById("cEmail").value = email;
+      }
+    } catch (e) {}
+
+    // Contact form -> Gmail compose (or default mail app)
+    function buildMessage() {
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const topic = document.getElementById("cTopic").value;
+      const msg = document.getElementById("cMessage").value.trim();
+      return { subject: "[i-Pin] " + topic, body: msg + "\n\n- " + name + " (" + email + ")" };
+    }
+    const contactForm = document.getElementById("contactForm");
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const m = buildMessage();
+      window.open("https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=" + encodeURIComponent("ipinmoto.team@gmail.com") +
+        "&su=" + encodeURIComponent(m.subject) +
+        "&body=" + encodeURIComponent(m.body), "_blank", "noopener");
+    });
+    document.getElementById("mailtoButton").addEventListener("click", function () {
+      if (!contactForm.reportValidity()) return;
+      const m = buildMessage();
+      window.location.href = "mailto:" + encodeURIComponent("ipinmoto.team@gmail.com") +
+        "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+    });
+
+    // Override the old logout redirect in auth.js and return to the root index.
+    document.addEventListener("click", function (event) {
+      if (event.target && event.target.closest("#logoutButton")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        sessionStorage.removeItem("ipinCurrentUser");
+        window.location.href = "../index.html";
+      }
+    }, true);
+</script>
+<script src="../assets/js/pins.js"></script></body>
+</html>
+<script src="../assets/js/settings-avatar.js"></script>

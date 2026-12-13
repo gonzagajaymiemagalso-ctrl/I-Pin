@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   My Profile | i-Pin
+  </title>
+<script>
+  // Protect this page: only allow users with an active i-Pin login session.
+  let ipinUser = null;
+  try { ipinUser = JSON.parse(sessionStorage.getItem("ipinCurrentUser") || "null"); } catch (e) {}
+  if (!ipinUser) {
+    window.location.replace("login.html");
+  }
+</script>
+<script src="../assets/js/theme.js"></script><link href="../assets/css/style.css" rel="stylesheet"/>
+<link href="../assets/images/i-pinlogo.png" rel="icon" type="image/png"/>
+</head>
+<body>
+<header class="topbar">
+<div class="brand-group">
+<a class="brand" href="home.html">
+<img alt="i-Pin logo" src="../assets/images/i-pinlogo.png"/>
+</a>
+</div>
+<form action="home.html" class="search" method="get">
+<span aria-hidden="true">
+     ⌕
+    </span>
+<input aria-label="Search" name="q" placeholder="Search ideas, photos, videos..." type="search"/>
+</form>
+<button aria-label="Notifications" class="notification-bell" type="button">🔔 <span class="notification-count"></span></button></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-heading">
+     MENU
+    </p>
+<a class="side-link" href="home.html">
+<span>
+      Explore
+     </span>
+</a>
+<a class="side-link" href="pinphotos.html">
+<span>
+      PinPhotos
+     </span>
+</a>
+<a class="side-link" href="pinshows.html">
+<span>
+      PinShows
+     </span>
+</a>
+<a class="side-link" href="boards.html">
+<span>
+      My Boards
+     </span>
+</a>
+<div class="side-divider">
+</div>
+<p class="side-heading">
+     YOUR SPACE
+    </p>
+<a aria-current="page" class="side-link active" href="profile.html">
+<span>
+      My Profile
+     </span>
+</a>
+<a class="side-link" href="settings.html">
+<span>
+      Settings
+     </span>
+</a>
+<a class="side-create" data-open-create="" href="#create-pin">
+     ＋ Create a Pin
+    </a>
+<div class="side-note">
+<strong>
+      Your ideas, your space.
+     </strong>
+<p>
+      Save inspiration and make it yours.
+     </p>
+</div>
+</aside>
+<main class="content">
+<div class="page-wrap">
+<div class="profile-cover">
+</div>
+<div class="profile-row" id="profileInfo">
+<div class="profile-avatar-wrap">
+<div class="profile-avatar" id="profileAvatar">?</div>
+<label class="profile-photo-button" for="profilePhotoInput">Change photo</label>
+<input id="profilePhotoInput" type="file" accept="image/*" hidden>
+<button class="profile-photo-remove" id="removeProfilePhoto" type="button">Remove</button>
+</div>
+<div class="profile-bio">
+<div class="profile-name-row" id="profileNameRow">
+<h2 id="profileName">Guest Profile</h2>
+<button class="profile-edit-btn" id="editNameBtn" type="button" aria-label="Edit username" title="Edit username" hidden><svg class="edit-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+</div>
+<form class="profile-edit-form" id="nameForm" hidden>
+<label class="sr-only" for="nameInput">Username</label>
+<input id="nameInput" maxlength="30" autocomplete="off" required placeholder="Your username">
+<div class="profile-edit-actions"><button class="primary small" type="submit">Save</button><button class="secondary-btn small" id="nameCancel" type="button">Cancel</button></div>
+<p class="profile-edit-error" id="nameError" aria-live="polite"></p>
+</form>
+<p id="profileEmail">Log in to view and manage your profile.</p>
+<div class="profile-bio-row" id="bioRow" hidden>
+<button class="bio-placeholder" id="bioAdd" type="button"><span>Add a short bio</span> <svg class="edit-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+<div class="profile-bio-text" id="bioText" hidden></div>
+<button class="profile-edit-btn" id="bioEditBtn" type="button" aria-label="Edit bio" title="Edit bio" hidden><svg class="edit-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+</div>
+<form class="profile-edit-form" id="bioForm" hidden>
+<label class="sr-only" for="bioInput">Short bio</label>
+<textarea id="bioInput" maxlength="160" rows="3" placeholder="Write a short bio..."></textarea>
+<div class="profile-edit-actions"><button class="primary small" type="submit">Save</button><button class="secondary-btn small" id="bioCancel" type="button">Cancel</button><span class="bio-counter" id="bioCounter">0/160</span></div>
+</form>
+</div>
+<div class="profile-actions"><a class="chip" data-auth-guest="" href="login.html">Log in</a><a class="secondary-btn small" href="settings.html">Settings</a></div>
+</div>
+<div class="tabs"><button class="active" data-tab="pins" type="button">Pins</button><button class="" data-tab="boards" type="button">Boards</button><button class="" data-tab="saved" type="button">Saved</button></div>
+<section class="pins-panel" data-tab-panel="pins"><h2 class="sr-only">Your pins</h2><div class="pin-gallery" data-pin-filter="all" hidden="True" id="pinGallery"></div><p id="emptyState">Your photos and videos will appear here after you create a pin.</p></section><section class="empty-state compact" data-tab-panel="boards" hidden="True"><div id="profileBoardsPreview">Your boards will appear here when you create them. <a href="boards.html">Open My Boards</a></div></section><section class="empty-state compact" data-tab-panel="saved" hidden="True">You have no saved pins yet.</section>
+</div>
+</main>
+<script src="../assets/js/auth.js"></script><script src="../assets/js/profile.js"></script>
+</div>
+<script src="../assets/js/pins.js"></script></body>
+</html>
